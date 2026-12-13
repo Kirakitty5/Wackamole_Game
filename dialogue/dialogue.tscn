@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bcgbwhotiwi2g"]
+
+[ext_resource type="Texture2D" uid="uid://cjxnobdbmnm4i" path="res://assets/pixil-frame-0-19.png" id="1_kp46k"]
+[ext_resource type="Script" uid="uid://cdte8geksasd6" path="res://dialogue/dialogueplayer.gd" id="1_vigd0"]
+
+[node name="dialogue" type="Control" unique_id=13815165]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_vigd0")
+d_file = "res://dialogue/converted.json"
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=896467738]
+layout_mode = 0
+offset_left = 125.0
+offset_top = -653.0
+offset_right = 590.0
+offset_bottom = -72.0
+texture = ExtResource("1_kp46k")
+
+[node name="Name" type="RichTextLabel" parent="NinePatchRect" unique_id=234449222]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 230.0
+offset_right = 249.0
+offset_bottom = 280.0
+bbcode_enabled = true
+text = "Tony the Bouncer: "
+
+[node name="Text" type="RichTextLabel" parent="NinePatchRect" unique_id=20422147]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 267.0
+offset_right = 351.0
+offset_bottom = 330.0
+text = "Chatting..."

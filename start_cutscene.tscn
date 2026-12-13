@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ulreyjvkw8y7"]
+
+[ext_resource type="Script" uid="uid://1wpap6gjtkg5" path="res://cutscence_text.gd" id="1_58vgw"]
+[ext_resource type="Texture2D" uid="uid://btskao3w1p6ml" path="res://assets/pixil-frame-0-28.png" id="2_c7bbc"]
+[ext_resource type="AudioStream" uid="uid://blaps4xs5617s" path="res://assets/Godot-Fontpack-d244bf6170b399a6d4d26a0d906058ddf2dafdf1/comastudio-gloomy-background_empathy-303656.mp3" id="3_c7bbc"]
+[ext_resource type="Texture2D" uid="uid://wajcsqb3iq5t" path="res://assets/pixil-frame-0-29.png" id="4_1pvkr"]
+[ext_resource type="Script" uid="uid://bknbtbwpw8pnd" path="res://car.gd" id="5_nfw16"]
+
+[sub_resource type="Gradient" id="Gradient_23xt7"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_86rfw"]
+gradient = SubResource("Gradient_23xt7")
+fill = 1
+fill_from = Vector2(0.4869565, 0.4)
+fill_to = Vector2(0.063043475, 0)
+
+[sub_resource type="Curve" id="Curve_1pvkr"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, -1.9405205), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_nfw16"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, -2), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xn2bi"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_hgbq2"]
+curve_x = SubResource("Curve_1pvkr")
+curve_y = SubResource("Curve_nfw16")
+curve_z = SubResource("Curve_xn2bi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cjbxd"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 400, 1)
+initial_velocity_max = 12.71
+orbit_velocity_curve = SubResource("CurveXYZTexture_hgbq2")
+gravity = Vector3(0, 500, 0)
+
+[node name="start_cutscene" type="Node2D" unique_id=2110478111]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570435646]
+position = Vector2(581.50006, 322)
+scale = Vector2(11.630001, 6.4400005)
+texture = ExtResource("2_c7bbc")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=946481306]
+position = Vector2(605.00006, 271)
+scale = Vector2(18.90625, 8.484375)
+texture = SubResource("GradientTexture2D_86rfw")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1743946746]
+position = Vector2(576, 284)
+amount = 1000
+process_material = SubResource("ParticleProcessMaterial_cjbxd")
+
+[node name="cutscene_text" type="Control" parent="." unique_id=1732549092]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_58vgw")
+
+[node name="Text" type="RichTextLabel" parent="cutscene_text" unique_id=1616924091]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 297.0
+offset_right = 1142.0
+offset_bottom = 360.0
+theme_override_font_sizes/normal_font_size = 30
+text = "text "
+
+[node name="ambience" type="AudioStreamPlayer2D" parent="." unique_id=2054079884]
+stream = ExtResource("3_c7bbc")
+
+[node name="car" type="Sprite2D" parent="." unique_id=327243413]
+position = Vector2(-85.000046, 543)
+scale = Vector2(1.9166666, 2.0033333)
+texture = ExtResource("4_1pvkr")
+script = ExtResource("5_nfw16")

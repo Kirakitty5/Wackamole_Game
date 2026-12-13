@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://8uefjs5g3onv"]
+
+[ext_resource type="Texture2D" uid="uid://c2lj3tgan2qxy" path="res://pixil-frame-0.png" id="1_rye2q"]
+
+[node name="Scenes" type="Node2D" unique_id=830471618]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1496722200]
+position = Vector2(600, 352)
+scale = Vector2(8.28, 5.8799996)
+texture = ExtResource("1_rye2q")

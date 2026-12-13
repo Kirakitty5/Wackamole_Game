@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://dvilfx7h2qke1"]
+
+[ext_resource type="PackedScene" uid="uid://cmddbcghjgqxu" path="res://assets/wackamole.tscn" id="1_211ku"]
+[ext_resource type="Script" uid="uid://bdcwe5dg265ta" path="res://cranked_wackamole.gd" id="1_cint6"]
+[ext_resource type="Texture2D" uid="uid://db0x2b11j8h3u" path="res://assets/pixil-frame-0-26.png" id="2_jnt2a"]
+[ext_resource type="Script" uid="uid://d22asph6tkway" path="res://assets/mole.gd" id="3_kvg8y"]
+[ext_resource type="Texture2D" uid="uid://b7a4hk4os7y82" path="res://assets/pixil-frame-0-23.png" id="4_jnt2a"]
+[ext_resource type="Texture2D" uid="uid://c6sa7ygddvnl0" path="res://assets/pixil-frame-0-27.png" id="5_cint6"]
+[ext_resource type="AudioStream" uid="uid://inkenhisqrrs" path="res://assets/freesound_community-bonk-sound-effect-36055.mp3" id="6_3awjs"]
+[ext_resource type="Script" uid="uid://j3nlkyqtui3e" path="res://assets/hammer_sprite.gd" id="7_3awjs"]
+[ext_resource type="Texture2D" uid="uid://cu3j13c6nqjvl" path="res://assets/untitled-pixel-art@4x (1).png" id="7_cint6"]
+[ext_resource type="AudioStream" uid="uid://i7s0xoh3xvox" path="res://assets/dmassaiii-fog-light-275064.mp3" id="9_ibggy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cint6"]
+size = Vector2(144.25, 133)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kx631"]
+font_size = 64
+font_color = Color(1, 1, 0.15294118, 1)
+outline_size = 10
+outline_color = Color(0.010849441, 0.021968083, 0.002673182, 1)
+
+[sub_resource type="Gradient" id="Gradient_cint6"]
+offsets = PackedFloat32Array(0, 0.39344263, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.114754096, 0.114754096, 0.114754096, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sq0vf"]
+gradient = SubResource("Gradient_cint6")
+
+[sub_resource type="Curve" id="Curve_cint6"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ibggy"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5604027, 9.368031), 0.0, 0.0, 0, 0, Vector2(1, 15.390335), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_3awjs"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_8twj4"]
+curve_x = SubResource("Curve_cint6")
+curve_y = SubResource("Curve_ibggy")
+curve_z = SubResource("Curve_3awjs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_86rfw"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -200, 0)
+emission_shape = 3
+emission_box_extents = Vector3(350, 1, 1)
+gravity = Vector3(0, 1000, 0)
+scale_min = 0.5
+scale_over_velocity_max = 92.31
+scale_over_velocity_curve = SubResource("CurveXYZTexture_8twj4")
+color = Color(0.96862745, 0.03137255, 0.019607844, 1)
+color_initial_ramp = SubResource("GradientTexture1D_sq0vf")
+
+[node name="cranked wackamole" type="Node2D" unique_id=1847072640]
+script = ExtResource("1_cint6")
+
+[node name="wackamole_game" parent="." unique_id=386521700 instance=ExtResource("1_211ku")]
+script = null
+
+[node name="Parallax2D2" type="Parallax2D" parent="wackamole_game" unique_id=643489452]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(50, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="wackamole_game/Parallax2D2" unique_id=2056540329]
+position = Vector2(578, 320.00003)
+scale = Vector2(2.309, 1.296)
+texture = ExtResource("2_jnt2a")
+
+[node name="Mole1" type="Area2D" parent="wackamole_game" unique_id=1581828931]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole1" unique_id=302027780]
+position = Vector2(201, 701)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole1" unique_id=1766313001]
+position = Vector2(107, 604)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole1" unique_id=1582677120]
+
+[node name="Mole2" type="Area2D" parent="wackamole_game" unique_id=958491597]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole2" unique_id=2106822656]
+position = Vector2(680, 698)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole2" unique_id=2045695185]
+position = Vector2(588, 593)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole2" unique_id=933380581]
+
+[node name="Mole3" type="Area2D" parent="wackamole_game" unique_id=563297477]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole3" unique_id=1500251836]
+position = Vector2(1150, 698)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole3" unique_id=347939627]
+position = Vector2(1061, 593)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole3" unique_id=796406879]
+
+[node name="Mole4" type="Area2D" parent="wackamole_game" unique_id=1023690820]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole4" unique_id=1436503606]
+position = Vector2(1150, 504.99997)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole4" unique_id=179674469]
+position = Vector2(1061, 400)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole4" unique_id=207900902]
+
+[node name="Mole5" type="Area2D" parent="wackamole_game" unique_id=1189670013]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole5" unique_id=1483570074]
+position = Vector2(680, 509)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole5" unique_id=1072147152]
+position = Vector2(588, 400)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole5" unique_id=375682533]
+
+[node name="Mole6" type="Area2D" parent="wackamole_game" unique_id=828188701]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole6" unique_id=5481055]
+position = Vector2(202, 505)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole6" unique_id=384327883]
+position = Vector2(107, 400)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole6" unique_id=571354135]
+
+[node name="Mole7" type="Area2D" parent="wackamole_game" unique_id=1965266168]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole7" unique_id=2137200076]
+position = Vector2(198.99998, 283)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole7" unique_id=2031262270]
+position = Vector2(107, 183)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole7" unique_id=1956333629]
+
+[node name="Mole8" type="Area2D" parent="wackamole_game" unique_id=158609491]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole8" unique_id=752629564]
+position = Vector2(680, 282.99997)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole8" unique_id=1013827292]
+position = Vector2(588, 185)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole8" unique_id=322527362]
+
+[node name="Mole9" type="Area2D" parent="wackamole_game" unique_id=2022656214]
+script = ExtResource("3_kvg8y")
+timem = 0.3
+toptime = 0.5
+
+[node name="mole sprite" type="Sprite2D" parent="wackamole_game/Mole9" unique_id=1541437290]
+position = Vector2(1143, 282.99997)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("4_jnt2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wackamole_game/Mole9" unique_id=1554564765]
+position = Vector2(1061, 185)
+shape = SubResource("RectangleShape2D_cint6")
+
+[node name="Timer" type="Timer" parent="wackamole_game/Mole9" unique_id=2047797310]
+
+[node name="grass2" type="Node2D" parent="wackamole_game" unique_id=1878887165]
+
+[node name="bottom grass" type="Sprite2D" parent="wackamole_game/grass2" unique_id=1366478099]
+position = Vector2(571.25, 593)
+scale = Vector2(11.755, 1)
+texture = ExtResource("5_cint6")
+
+[node name="top grass" type="Sprite2D" parent="wackamole_game/grass2" unique_id=351046754]
+position = Vector2(576, 185)
+scale = Vector2(11.589999, 1)
+texture = ExtResource("5_cint6")
+
+[node name="middle grass" type="Sprite2D" parent="wackamole_game/grass2" unique_id=959097251]
+position = Vector2(572.00006, 400)
+scale = Vector2(11.679999, 1)
+texture = ExtResource("5_cint6")
+
+[node name="hammer2" type="Node2D" parent="wackamole_game" unique_id=1919841094]
+
+[node name="hammer sprite" type="Sprite2D" parent="wackamole_game/hammer2" unique_id=160138387]
+position = Vector2(502.4973, 150.28532)
+scale = Vector2(0.8866978, 0.92410415)
+texture = ExtResource("7_cint6")
+script = ExtResource("7_3awjs")
+
+[node name="CanvasGroup2" type="CanvasGroup" parent="wackamole_game" unique_id=1544314424]
+
+[node name="scorelabel" type="Label" parent="wackamole_game/CanvasGroup2" unique_id=1857158090]
+offset_right = 101.0
+offset_bottom = 40.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_kx631")
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="." unique_id=215644399]
+stream = ExtResource("6_3awjs")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=178741034]
+position = Vector2(563, 1796.9999)
+scale = Vector2(1.75, 9)
+amount = 1000
+preprocess = 0.5
+visibility_rect = Rect2(-320, -200, 700, 80)
+process_material = SubResource("ParticleProcessMaterial_86rfw")
+
+[node name="cranked_music" type="AudioStreamPlayer2D" parent="." unique_id=261713676]
+stream = ExtResource("9_ibggy")
+
+[connection signal="mouse_entered" from="wackamole_game/Mole1" to="wackamole_game/Mole1" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole1" to="wackamole_game/Mole1" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole2" to="wackamole_game/Mole2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole2" to="wackamole_game/Mole2" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole3" to="wackamole_game/Mole3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole3" to="wackamole_game/Mole3" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole4" to="wackamole_game/Mole4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole4" to="wackamole_game/Mole4" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole5" to="wackamole_game/Mole5" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole5" to="wackamole_game/Mole5" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole6" to="wackamole_game/Mole6" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole6" to="wackamole_game/Mole6" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole7" to="wackamole_game/Mole7" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole7" to="wackamole_game/Mole7" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole8" to="wackamole_game/Mole8" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole8" to="wackamole_game/Mole8" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wackamole_game/Mole9" to="wackamole_game/Mole9" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wackamole_game/Mole9" to="wackamole_game/Mole9" method="_on_mouse_exited"]

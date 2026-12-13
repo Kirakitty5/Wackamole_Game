@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://cmddbcghjgqxu"]
+
+[ext_resource type="Script" uid="uid://0crroxbqw2rh" path="res://assets/wackamole.gd" id="1_f1ti0"]
+[ext_resource type="Texture2D" uid="uid://bptcquwn2p0xt" path="res://assets/pixil-frame-0-22.png" id="2_1sc01"]
+[ext_resource type="Texture2D" uid="uid://b7a4hk4os7y82" path="res://assets/pixil-frame-0-23.png" id="2_8dye3"]
+[ext_resource type="Script" uid="uid://d22asph6tkway" path="res://assets/mole.gd" id="2_64ot3"]
+[ext_resource type="Texture2D" uid="uid://b3vf5jd13cki5" path="res://assets/pixil-frame-0-24.png" id="2_sq0vf"]
+[ext_resource type="Script" uid="uid://j3nlkyqtui3e" path="res://assets/hammer_sprite.gd" id="5_f1ti0"]
+[ext_resource type="Texture2D" uid="uid://cu3j13c6nqjvl" path="res://assets/untitled-pixel-art@4x (1).png" id="6_sq0vf"]
+[ext_resource type="AudioStream" uid="uid://cjkmvnidtpnew" path="res://assets/u_3bsnvt0dsu-successed-295058.mp3" id="7_rbjrs"]
+[ext_resource type="AudioStream" uid="uid://inkenhisqrrs" path="res://assets/freesound_community-bonk-sound-effect-36055.mp3" id="8_hfs5t"]
+[ext_resource type="AudioStream" uid="uid://dmiulap4wod2k" path="res://assets/hitslab-retro-arcade-game-music-396890.mp3" id="9_7vsua"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86rfw"]
+size = Vector2(139.375, 87)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2wbwa"]
+font_size = 64
+font_color = Color(1, 1, 0.15294118, 1)
+outline_size = 10
+outline_color = Color(0.010849441, 0.021968083, 0.002673182, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_86rfw"]
+font_size = 32
+font_color = Color(1, 1, 0.015686275, 1)
+outline_size = 10
+outline_color = Color(0, 0.007843138, 0.007843138, 0.33333334)
+
+[node name="wackamole_game" type="Node2D" unique_id=386521700]
+script = ExtResource("1_f1ti0")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=431497807]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(50, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=406051966]
+position = Vector2(577.00006, 319)
+scale = Vector2(2.309, 1.296)
+texture = ExtResource("2_sq0vf")
+
+[node name="mole" type="Area2D" parent="." unique_id=1639699846]
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="mole" unique_id=419274066]
+stream = ExtResource("8_hfs5t")
+
+[node name="mole sprite" type="Sprite2D" parent="mole" unique_id=152931355]
+position = Vector2(201, 343)
+scale = Vector2(1.895, 1.935)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole" unique_id=488104142]
+position = Vector2(104.3125, 233.5)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole" unique_id=1492573770]
+
+[node name="mole2" type="Area2D" parent="." unique_id=1423442736]
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="mole sprite" type="Sprite2D" parent="mole2" unique_id=1621487225]
+position = Vector2(1140, 339)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("2_8dye3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole2" unique_id=956408561]
+position = Vector2(563.125, 236.5)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole2" unique_id=1183102942]
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="mole2" unique_id=1188420209]
+stream = ExtResource("8_hfs5t")
+
+[node name="mole3" type="Area2D" parent="." unique_id=71117019]
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="mole sprite" type="Sprite2D" parent="mole3" unique_id=278650583]
+position = Vector2(656, 339)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("2_8dye3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole3" unique_id=179364904]
+position = Vector2(1046, 233)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole3" unique_id=6230646]
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="mole3" unique_id=380833134]
+stream = ExtResource("8_hfs5t")
+
+[node name="mole4" type="Area2D" parent="." unique_id=170380458]
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="mole sprite" type="Sprite2D" parent="mole4" unique_id=1817155677]
+position = Vector2(208, 626)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("2_8dye3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole4" unique_id=607799047]
+position = Vector2(107, 509)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole4" unique_id=2016765952]
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="mole4" unique_id=1030088328]
+stream = ExtResource("8_hfs5t")
+
+[node name="mole5" type="Area2D" parent="." unique_id=2016691965]
+position = Vector2(50, 0)
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="mole sprite" type="Sprite2D" parent="mole5" unique_id=1390844647]
+position = Vector2(630, 620)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("2_8dye3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole5" unique_id=1303895408]
+position = Vector2(513, 509)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole5" unique_id=1033495034]
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="mole5" unique_id=1720269091]
+stream = ExtResource("8_hfs5t")
+
+[node name="mole6" type="Area2D" parent="." unique_id=2077299718]
+script = ExtResource("2_64ot3")
+toptime = 1.0
+
+[node name="mole sprite" type="Sprite2D" parent="mole6" unique_id=1199641082]
+position = Vector2(1159, 628)
+scale = Vector2(1.895, 1.935)
+texture = ExtResource("2_8dye3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mole6" unique_id=613725988]
+position = Vector2(1046, 509)
+shape = SubResource("RectangleShape2D_86rfw")
+
+[node name="Timer" type="Timer" parent="mole6" unique_id=63907191]
+
+[node name="grass" type="Node2D" parent="." unique_id=1875915908]
+
+[node name="bottom grass" type="Sprite2D" parent="grass" unique_id=1550784563]
+position = Vector2(579.5, 509)
+scale = Vector2(11.589999, 1)
+texture = ExtResource("2_1sc01")
+
+[node name="middle grass" type="Sprite2D" parent="grass" unique_id=1305617833]
+position = Vector2(575, 233)
+scale = Vector2(11.499999, 1)
+texture = ExtResource("2_1sc01")
+
+[node name="success" type="AudioStreamPlayer2D" parent="." unique_id=1485670240]
+stream = ExtResource("7_rbjrs")
+volume_db = 24.0
+
+[node name="music" type="AudioStreamPlayer2D" parent="." unique_id=634578700]
+stream = ExtResource("9_7vsua")
+
+[node name="bonk" type="AudioStreamPlayer2D" parent="." unique_id=1194172353]
+stream = ExtResource("8_hfs5t")
+
+[node name="hammer" type="Node2D" parent="." unique_id=442755879]
+
+[node name="hammer sprite" type="Sprite2D" parent="hammer" unique_id=1704186861]
+position = Vector2(716.0027, 157.78532)
+scale = Vector2(0.8749792, 0.86551046)
+texture = ExtResource("6_sq0vf")
+script = ExtResource("5_f1ti0")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1999442303]
+
+[node name="scorelabel" type="Label" parent="CanvasGroup" unique_id=1409620753]
+offset_right = 101.0
+offset_bottom = 40.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_2wbwa")
+
+[node name="winscore" type="Label" parent="CanvasGroup" unique_id=158795263]
+offset_left = 870.0
+offset_right = 1150.0
+offset_bottom = 45.0
+text = "Score to win: 3000"
+label_settings = SubResource("LabelSettings_86rfw")
+
+[connection signal="mouse_entered" from="mole" to="mole" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole" to="mole" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="mole2" to="mole2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole2" to="mole2" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="mole3" to="mole3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole3" to="mole3" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="mole4" to="mole4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole4" to="mole4" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="mole5" to="mole5" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole5" to="mole5" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="mole6" to="mole6" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="mole6" to="mole6" method="_on_mouse_exited"]
